@@ -16,7 +16,34 @@ Anyways, now that we have all that setup we need to figure out how to get vertex
 
 This is just the beginning. Did you notice something in common with all of the above steps? They are required really no matter what game you are making. Wouldn't it be nice if we wrote some code that would do all this stuff and then just used it in the other games we made?
 
-This is exactly what an engine does. With an engine, for example, rather than writn
+This is exactly what an engine does. With an engine, for example, rather than write all of the above code, you might only have to write something like...
+
+#+BEGIN_SRC c++
+#include <nsengine.h>
+#include <nsglfw.h>
+
+int main()
+{
+    glfw_setup(ivec2(400,400), false, "My Game");
+
+    uint32 i = nse.create_context();
+    nse.start();
+
+    while (glfw_window_open())
+    {
+        nse.update();
+        glfw_update();
+    }
+
+    nse.shutdown();
+    glfw_shutdown();
+    return 0;
+}
+#+END_SRC
+
+This code uses GLFW library to create the window - which has glfw_* functions in the engine to wrap the GLFW functionality. The glfw_setup function sets up a screen that is 400 by 400 - false indicates that we don't want fullscreen, and the last parameter is the window title. This is a lot less code to get started with making a game.
+
+** Now that we know what an engine is (at least sort of) - what is nsengine?
 
 "nsengine" is an entity component system engine (ECS). Rather than using a deep inheritance hierarchy, it uses components to give game objects their behaviors. Components can be attached and removed from entities during execution. "Systems" are used to update components which are attached to entities, and/or perform logic based upon certain component's data.
 
@@ -26,8 +53,14 @@ Besides systems and components, the engine provides many other useful classes/fu
 
 All of these different aspects will be covered in this wiki in more detail. Also, a series of guides go through everything from the process of setting up basic GLFW based and Qt based projects, to adding your own components, systems, resources, and resource managers to the engine. I believe learning by example is the easiest way to understand something, and so I will try to discuss all engine features by attaching actual working code to the tutorial.
 
-* Why it exists
+** Why it exists
 
 The engine was created as a means to an end. The project started in 2013 when Alex Bourne and I set off to create a basic platform which could house hex tile based games. The result is a bit more extensive than originally planned, yet there is still plenty of room for improvement and expansion.
 
 I love understanding what's under the hood. In a large way, this engine is a culmination of my learning and exploring through what is under the hood in a game engine. I used to hear the words "game engine" and would think of something mystical and magical: Something that I would never really understand.
+
+Another reason why I set out to make a game engine is that I want to understand how everything works so that it is easy to customize functionality. I intend to make it as easy as possible for others who may use it to do the same.
+
+** The engine's mission statement
+
+Provide a re-usable set of modules that can be easily be extended or appended without having to change any existing code. Any time code is being added - these criterion should be checked
