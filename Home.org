@@ -1,6 +1,6 @@
-Welcome to the nsengine wiki!
+* Welcome to the nsengine wiki!
 
-* Overview
+I will go through some basics here on what an engine is and what this engine is trying to accomplish. To see specifics you should navigate using the right panel to tutorials of interest.
 
 ** What the crap is a game engine anyways?
 
@@ -43,7 +43,7 @@ int main()
 
 This code uses GLFW library to create the window - which has glfw_* functions in the engine to wrap the GLFW functionality. The glfw_setup function sets up a screen that is 400 by 400 - false indicates that we don't want fullscreen, and the last parameter is the window title. This is a lot less code to get started with making a game.
 
-** Now that we know what an engine is (at least sort of) - what is nsengine?
+** What is nsengine?
 
 "nsengine" is an entity component system engine (ECS). Rather than using a deep inheritance hierarchy, it uses components to give game objects their behaviors. Components can be attached and removed from entities during execution. "Systems" are used to update components which are attached to entities, and/or perform logic based upon certain component's data.
 
@@ -63,4 +63,25 @@ Another reason why I set out to make a game engine is that I want to understand 
 
 ** The engine's mission statement
 
-Provide a re-usable set of modules that can be easily be extended or appended without having to change any existing code. Any time code is being added - these criterion should be checked
+Provide a re-usable set of modules that can be easily be extended or appended without having to change any existing code.
+
+** Code guidelines
+
+When writing code for the engine, the following guidelines should be followed:
+
+- All systems and components should be addable and removable without crashing the engine
+- Underscore case should be used for any public interface
+- An event handler should not create events that it handles
+- Code should work on Windows, Linux, and Mac (no OS specific function calls unless guarded with #ifdef WIN_32 or whatever OS)
+- If source code is copied from somewhere else, make sure the author is okay with it and list the url in a comment next to the code
+- Please do not use profanities in source code (comments, variables, functions, etc)
+- Do not delete everything and then commit and push
+- Code must be developed under the influence of coffee
+
+And some Git guidelines
+
+- Any major changes should be implemented in a branch other than master, and only merged after successful testing
+- Though it is fine if local commits do not compile, never push a non-compiling commit to the repository
+- Write simple messages with commits
+- Do not add any of the auto-generated files from the build process
+- If a 3rd party library is added follow the format in the "deps" folder
