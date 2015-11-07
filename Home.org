@@ -75,7 +75,6 @@ When writing code for the engine, the following guidelines should be followed:
 - Code should work on Windows, Linux, and Mac (no OS specific function calls unless guarded with #ifdef WIN_32 or whatever OS)
 - If source code is copied from somewhere else, make sure the author is okay with it and list the url in a comment next to the code
 - Please do not use profanities in source code (comments, variables, functions, etc)
-- Do not delete everything and then commit and push
 - Code must be developed under the influence of coffee
 
 And some Git guidelines
@@ -85,3 +84,4 @@ And some Git guidelines
 - Write simple messages with commits
 - Do not add any of the auto-generated files from the build process
 - If a 3rd party library is added follow the format in the "deps" folder
+- Do not delete everything and then commit and push
