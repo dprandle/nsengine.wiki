@@ -81,7 +81,7 @@ When writing code for the engine, the following guidelines should be followed:
 And some Git guidelines
 
 - Any major changes should be implemented in a branch other than master, and only merged after successful testing
-- Though it is fine if local commits do not compile, never push a non-compiling commit to the repository
+- Though it is fine if local commits don't compile, never push a non-compiling commit to the repository
 - Write simple messages with commits
 - Do not add any of the auto-generated files from the build process
 - If a 3rd party library is added follow the format in the "deps" folder
