@@ -1,3 +1,5 @@
+* Overview
+
 The event system is used for global events - anything that multiple systems could possibly respond to. Events are distinguished by their types. When registering to receive events, an event handler registers to receive events of a certain type. Any event that is created of that type will then be routed to the handler.
 
 Events are not handled immediately, but instead added to a queue. In the engine, all systems have their own event queue which is processed immediately before the system is updated.
