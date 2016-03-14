@@ -2,7 +2,7 @@
 
 I will go through some basics here on what an engine is and what this engine is trying to accomplish. To see specifics you should navigate using the right panel to tutorials of interest.
 
-** What the crap is a game engine anyways?
+** What is a game engine anyways?
 
 A game engine is nothing more than a bunch of functions, classes, variables, etc that provide some basic functionality/backbone so that it much faster and easier to create a game. For example, to draw something to the screen a lot of setup stuff has to happen. Let's assume we are going to use OpenGL.
 
@@ -74,7 +74,6 @@ When writing code for the engine, the following guidelines should be followed:
 - An event handler should not create events that it handles
 - Code should work on Windows, Linux, and Mac (no OS specific function calls unless guarded with #ifdef WIN_32 or whatever OS)
 - If source code is copied from somewhere else, make sure the author is okay with it and list the url in a comment next to the code
-- Please do not use profanities in source code (comments, variables, functions, etc)
 - Code must be developed under the influence of coffee
 
 And some Git guidelines
