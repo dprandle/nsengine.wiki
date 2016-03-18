@@ -1,26 +1,10 @@
 * Overview
 
-The engine input is handled by a combination of raw input events, the input system, and a resource called an input map. 
+The engine input is handled by a combination of raw input events, the input system, and a resource called an input map. The purpose of doing this is to abstract specific keys away from the input response code so that a certain function can easily be re-mapped to a different key.
 
-The purpose of doing this is to abstract specific keys away from the input response code so that a certain function can 
+Imagine that we were building a game where space bar was jump, and "e" was the action key to interact. Everywhere in the input response code there would be "if (key_pressed == key_e)" or "if (key_pressed == key_space)" types of things. Then what if we decide e and space are bad key assignments - that it would be better if they were switched?
 
-easily be re-mapped to a different key.
-
-Imagine that we were building a game where space bar was jump, and "e" was the action key to interact. Everywhere in the 
-
-input response code there would be "if (key_pressed == key_e)" or "if (key_pressed == key_space)" types of things. Then 
-
-what if we decide e and space are bad key assignments - that it would be better if they were switched?
-
-In the engine, to map specific actions to keys or mouse buttons, a resource called an "nsinput_map" is used. Input maps 
-
-can be created, deleted, saved, and loaded the same way any other resource in the engine can. To use an input map, just 
-
-assign it to the input system. The input system will then use the input map to translate raw input events in to action 
-
-events. The code below shows how to create a new input map and assign it to the input system. This code assumes the engine 
-
-has been started and a plugin has been setup as the active plugin.
+In the engine, to map specific actions to keys or mouse buttons, a resource called an "nsinput_map" is used. Input maps can be created, deleted, saved, and loaded the same way any other resource in the engine can. To use an input map, just assign it to the input system. The input system will then use the input map to translate raw input events in to action events. The code below shows how to create a new input map and assign it to the input system. This code assumes the engine has been started and a plugin has been setup as the active plugin.
 
 #+BEGIN_SRC C++
 
@@ -75,33 +59,13 @@ Next we will see how to add some triggers to the input map and respond to those 
 
 * Contexts
 
-Let's say we want to have an action - "jump" - this action can be assigned to a key through the above map. To do this, 
+Let's say we want to have an action - "jump" - this action can be assigned to a key through the above map. To do this, create a trigger and then assign any key or mouse buttons and modifiers, then add the trigger to the map. But before we do anything, we need to add a context to the input map. You can think of contexts as stacked key mappings - they can be pushed and popped from the input system. The key mapping on the top of the stack has highest precedence, and the key mapping at the bottom has the lowest.
 
-create a trigger and then assign any key or mouse buttons and modifiers, then add the trigger to the map. But before we do 
+Why bother with this whole context thing? Well - think about pressing the mouse button. It will likely do vastly different things depending on what part of the game you are playing. Having contexts allows the game to have customizable key mappings for different parts of the game. To enable the key mappings for some part, just push the context on to the input system - and then pop it when done.
 
-anything, we need to add a context to the input map. You can think of contexts as stacked key mappings - they can be 
+The normal procedure would be to create some kind of "global" context. Here you would define a key mapping for the most common actions. Then, create another context for, say, while in the pause menu.
 
-pushed and popped from the input system. The key mapping on the top of the stack has highest precedence, and the key 
-
-mapping at the bottom has the lowest.
-
-Why bother with this whole context thing? Well - think about pressing the mouse button. It will likely do vastly different 
-
-things depending on what part of the game you are playing. Having contexts allows the game to have customizable key 
-
-mappings for different parts of the game. To enable the key mappings for some part, just push the context on to the input 
-
-system - and then pop it when done.
-
-The normal procedure would be to create some kind of "global" context. Here you would define a key mapping for the most 
-
-common actions. Then, create another context for, say, while in the pause menu.
-
-Back to the jump scenerio - let's say during most of our game, space bar is the jump key. But during pause, space menu 
-
-unpauses the game. To accomplish this, we could first create two contexts, and add jump to the global one and add unpause 
-
-to the pause screen one.
+Back to the jump scenerio - let's say during most of our game, space bar is the jump key. But during pause, space menu unpauses the game. To accomplish this, we could first create two contexts, and add jump to the global one and add unpause to the pause screen one.
 
 For example:
 
@@ -137,21 +101,11 @@ void setup_input_map(nsinput_map * imap)
 
 #+END_SRC
 
-Since the global context is pushed, when space bar is pressed the "Jump" action event will be created. If we push the 
-
-pause_menu context, since the jump_trigger and the unpause trigger are both assigned to space bar and have the same 
-
-key/mouse modifiers, the "Unpause" action event will be generated instead of the "Jump" event.
+Since the global context is pushed, when space bar is pressed the "Jump" action event will be created. If we push the pause_menu context, since the jump_trigger and the unpause trigger are both assigned to space bar and have the same key/mouse modifiers, the "Unpause" action event will be generated instead of the "Jump" event.
 
 * Responding to Action Events
 
-As mentioned in the Events section, all systems are event handlers. This means you can register a system to receive action 
-
-events, which are generated by the input system using an input map. Using the above Jump example, we can build a very 
-
-simple system to respond to Jump and Unapause action events. First, we create functions with an action_event * as the only 
-
-parameter. Then we register these functions as the function to be called when "Unpause" and "Jump" action events are sent.
+As mentioned in the Events section, all systems are event handlers. This means you can register a system to receive action events, which are generated by the input system using an input map. Using the above Jump example, we can build a very simple system to respond to Jump and Unapause action events. First, we create functions with an action_event * as the only parameter. Then we register these functions as the function to be called when "Unpause" and "Jump" action events are sent.
 
 
 The following basic system should do what we want.
